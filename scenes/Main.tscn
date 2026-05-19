@@ -1,4 +1,6 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/Esfera.gd" id="1"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1"]
 radius = 0.5
@@ -52,6 +54,7 @@ shape = SubResource("BoxShape3D_suelo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 collision_layer = 2
 collision_mask = 1
+script = ExtResource("1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Esfera"]
 mesh = SubResource("SphereMesh_1")
