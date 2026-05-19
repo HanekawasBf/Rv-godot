@@ -1,6 +1,8 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1779230489
-::res://scenes/::1779229338
-Main.tscn::PackedScene::-1::1779229282::0::1::::<><><>0<>0<><>::res://scripts/Esfera.gd
-::res://scripts/::1779230458
-Esfera.gd::GDScript::3109112795744435936::1779230458::0::1::::<>RigidBody3D<><>0<>0<><>::
+::res://::1779230631
+::res://scenes/::1779229494
+Main.tscn::PackedScene::32905855710608314::1779229494::0::1::::<><><>0<>0<><>::uid://cqundg3qwcbxb::::res://scripts/Esfera.gd<>uid://bvqgilk4tp0cf::::res://scripts/Coin.gd<>uid://be6h1mxximm7o::::res://scripts/GameManager.gd
+::res://scripts/::1779229494
+Coin.gd::GDScript::3893795627013107445::1779229494::0::1::::<>Area3D<><>0<>0<><>::
+Esfera.gd::GDScript::5937945458114665731::1779229317::0::1::::<>RigidBody3D<><>0<>0<><>::
+GameManager.gd::GDScript::2731643885078871550::1779229317::0::1::::<>Node3D<><>0<>0<><>::
