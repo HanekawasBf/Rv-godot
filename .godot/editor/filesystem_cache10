@@ -1,8 +1,9 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1779230631
-::res://scenes/::1779229494
-Main.tscn::PackedScene::32905855710608314::1779229494::0::1::::<><><>0<>0<><>::uid://cqundg3qwcbxb::::res://scripts/Esfera.gd<>uid://bvqgilk4tp0cf::::res://scripts/Coin.gd<>uid://be6h1mxximm7o::::res://scripts/GameManager.gd
-::res://scripts/::1779229494
-Coin.gd::GDScript::3893795627013107445::1779229494::0::1::::<>Area3D<><>0<>0<><>::
-Esfera.gd::GDScript::5937945458114665731::1779229317::0::1::::<>RigidBody3D<><>0<>0<><>::
+::res://::1779231995
+Pickup_Coin12.ogg::AudioStreamOggVorbis::7454041774392879480::1779231023::1779231023::1::::<><><>0<>0<>b2c6efe638828b9306e51db5e7d69b54<>res://.godot/imported/Pickup_Coin12.ogg-3cac21fd7dcab39a794590834b063473.oggvorbisstr::
+::res://scenes/::1779231902
+Main.tscn::PackedScene::32905855710608314::1779231902::0::1::::<><><>0<>0<><>::uid://cqundg3qwcbxb::::res://scripts/Esfera.gd<>uid://bvqgilk4tp0cf::::res://scripts/Coin.gd<>uid://be6h1mxximm7o::::res://scripts/GameManager.gd<>uid://deg18jxvxtqvg::::res://Pickup_Coin12.ogg
+::res://scripts/::1779231077
+Coin.gd::GDScript::3893795627013107445::1779231077::0::1::::<>Area3D<><>0<>0<><>::
+Esfera.gd::GDScript::5937945458114665731::1779230671::0::1::::<>RigidBody3D<><>0<>0<><>::
 GameManager.gd::GDScript::2731643885078871550::1779229317::0::1::::<>Node3D<><>0<>0<><>::

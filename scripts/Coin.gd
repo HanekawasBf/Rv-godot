@@ -1,6 +1,7 @@
 extends Area3D
 
 @export_enum("grupo", "clase", "layer") var metodo = "grupo"
+@export var sonido : AudioStream
 
 var t : float = 0.0
 
@@ -38,6 +39,12 @@ func _por_layer(cuerpo):
 
 func _recoger():
 	print("moneda recogida")
+	if sonido:
+		var player = AudioStreamPlayer.new()
+		player.stream = sonido
+		get_tree().root.add_child(player)
+		player.play()
+		player.finished.connect(player.queue_free)
 	var managers = get_tree().get_nodes_in_group("game_manager")
 	if managers.size() > 0:
 		managers[0].sumar_moneda()
