@@ -1,6 +1,6 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1779229225
-::res://scenes/::1779229219
-Main.tscn::PackedScene::-1::1779229219::0::1::::<><><>0<>0<><>::res://scripts/Esfera.gd
-::res://scripts/::1779229219
-Esfera.gd::GDScript::3158905280623678199::1779229219::0::1::::<>RigidBody3D<><>0<>0<><>::
+::res://::1779230489
+::res://scenes/::1779229338
+Main.tscn::PackedScene::-1::1779229282::0::1::::<><><>0<>0<><>::res://scripts/Esfera.gd
+::res://scripts/::1779230458
+Esfera.gd::GDScript::3109112795744435936::1779230458::0::1::::<>RigidBody3D<><>0<>0<><>::
