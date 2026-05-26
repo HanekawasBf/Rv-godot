@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://p67ptancgs5"]
+
+[ext_resource type="Script" uid="uid://cqundg3qwcbxb" path="res://scripts/Esfera.gd" id="1"]
+[ext_resource type="Script" uid="uid://bvqgilk4tp0cf" path="res://scripts/Coin.gd" id="2"]
+[ext_resource type="Script" uid="uid://be6h1mxximm7o" path="res://scripts/GameManager.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://dbh5f1rcf0jew" path="res://scenes/hud.tscn" id="3_vcsgt"]
+[ext_resource type="AudioStream" uid="uid://deg18jxvxtqvg" path="res://Pickup_Coin12.ogg" id="4_rarhs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_suelo"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="StandardMaterial3D" id="Mat_suelo"]
+albedo_color = Color(0.3, 0.6, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_suelo"]
+size = Vector3(20, 0.5, 20.033844)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_esfera"]
+albedo_color = Color(0.2, 0.4, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coin"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_coin"]
+albedo_color = Color(1, 0.85, 0.1, 1)
+metallic = 0.8
+roughness = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_coin"]
+height = 0.15
+radius = 0.3
+
+[node name="Main" type="Node3D" unique_id=415899393]
+script = ExtResource("3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=116609830]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1501428462]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 5, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=798909472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_color = Color(1, 0.9, 0.8, 1)
+light_energy = 0.5
+omni_range = 15.0
+
+[node name="Suelo" type="StaticBody3D" parent="." unique_id=153407767]
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo" unique_id=155245293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0065250397, -0.26116562, 0.022703886)
+mesh = SubResource("BoxMesh_suelo")
+surface_material_override/0 = SubResource("Mat_suelo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo" unique_id=3257424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_suelo")
+
+[node name="Esfera" type="RigidBody3D" parent="." unique_id=205760412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_layer = 2
+script = ExtResource("1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Esfera" unique_id=1889789576]
+mesh = SubResource("SphereMesh_1")
+surface_material_override/0 = SubResource("Mat_esfera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Esfera" unique_id=1271493722]
+shape = SubResource("SphereShape3D_1")
+
+[node name="Hud" parent="Esfera" unique_id=157885053 instance=ExtResource("3_vcsgt")]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=560744111]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 1, 0)
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=419510872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Coin1" type="Area3D" parent="." unique_id=85065688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 2)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2")
+sonido = ExtResource("4_rarhs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Coin1" unique_id=757153764]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_coin")
+surface_material_override/0 = SubResource("Mat_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coin1" unique_id=243425571]
+shape = SubResource("CylinderShape3D_coin")
+
+[node name="Coin2" type="Area3D" parent="." unique_id=585332169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 1)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2")
+metodo = "clase"
+sonido = ExtResource("4_rarhs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Coin2" unique_id=101176197]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_coin")
+surface_material_override/0 = SubResource("Mat_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coin2" unique_id=324472322]
+shape = SubResource("CylinderShape3D_coin")
+
+[node name="Coin3" type="Area3D" parent="." unique_id=1117991954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -3)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2")
+metodo = "layer"
+sonido = ExtResource("4_rarhs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Coin3" unique_id=375605797]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_coin")
+surface_material_override/0 = SubResource("Mat_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coin3" unique_id=68023032]
+shape = SubResource("CylinderShape3D_coin")
+
+[node name="Pared1" type="StaticBody3D" parent="." unique_id=1453112030]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 9.719729, -7.006369, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared1" unique_id=704886861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0065250397, -0.26116562, 0.022703886)
+mesh = SubResource("BoxMesh_suelo")
+surface_material_override/0 = SubResource("Mat_suelo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared1" unique_id=2004534129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_suelo")
+
+[node name="Pared2" type="StaticBody3D" parent="." unique_id=730157605]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -9.964748, -7.7876253, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared2" unique_id=1560459442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77006435, -0.26116562, 0.022703886)
+mesh = SubResource("BoxMesh_suelo")
+surface_material_override/0 = SubResource("Mat_suelo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared2" unique_id=449354386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_suelo")
+
+[node name="Pared3" type="StaticBody3D" parent="." unique_id=1863720635]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 9.719729, -7.006369, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared3" unique_id=539889159]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0009584427, 9.538711, 10.244299)
+mesh = SubResource("BoxMesh_suelo")
+surface_material_override/0 = SubResource("Mat_suelo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared3" unique_id=1230982102]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.001, 9.539, 10.244)
+shape = SubResource("BoxShape3D_suelo")
+
+[node name="Pared4" type="StaticBody3D" parent="." unique_id=137943998]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 9.719729, -7.006369, -20.388588)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared4" unique_id=1484914004]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0009584427, 9.566784, 10.261266)
+mesh = SubResource("BoxMesh_suelo")
+surface_material_override/0 = SubResource("Mat_suelo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared4" unique_id=500791410]
+transform = Transform3D(1, 0, -3.5527137e-15, -3.5527137e-15, 4.371139e-08, -1, 0, 1, 4.371139e-08, -0.0009999275, 9.626081, 10.198646)
+shape = SubResource("BoxShape3D_suelo")

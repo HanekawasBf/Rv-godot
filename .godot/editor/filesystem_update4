@@ -1,0 +1,4 @@
+res://scenes/hud.tscn
+res://scenes/hud.gd
+res://scripts/GameManager.gd
+res://scenes/Main.tscn

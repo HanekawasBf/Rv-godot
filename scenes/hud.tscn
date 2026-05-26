@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dbh5f1rcf0jew"]
+
+[ext_resource type="Script" uid="uid://cledlioxkoryo" path="res://scenes/hud.gd" id="1_ahhtf"]
+
+[node name="Hud" type="CanvasLayer" unique_id=157885053]
+script = ExtResource("1_ahhtf")
+
+[node name="Control" type="Control" parent="." unique_id=1422832959]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=65351614]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Score" type="Label" parent="Control/MarginContainer" unique_id=1793586900]
+layout_mode = 2
+text = "Score:0"
